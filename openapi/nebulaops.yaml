@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: NebulaOps API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service health
+  /api/summary:
+    get:
+      summary: Operational summary
+      responses:
+        "200":
+          description: Summary metrics
+  /api/telemetry:
+    get:
+      summary: Telemetry time series
+      responses:
+        "200":
+          description: Telemetry points
+  /api/incidents:
+    get:
+      summary: Incident list
+      responses:
+        "200":
+          description: Active incidents
+  /api/score:
+    post:
+      summary: Score a signal payload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - cpu
+                - memory
+                - latencyMs
+                - failedJobs
+              properties:
+                cpu:
+                  type: number
+                  minimum: 0
+                  maximum: 100
+                memory:
+                  type: number
+                  minimum: 0
+                  maximum: 100
+                latencyMs:
+                  type: number
+                  minimum: 0
+                failedJobs:
+                  type: integer
+                  minimum: 0
+      responses:
+        "200":
+          description: Risk score
+        "400":
+          description: Validation error
+  /api/events:
+    get:
+      summary: Recent worker events
+      responses:
+        "200":
+          description: Event list
+    post:
+      summary: Accept worker telemetry event
+      responses:
+        "202":
+          description: Event accepted
